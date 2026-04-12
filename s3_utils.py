@@ -29,7 +29,6 @@ def upload_to_s3(file_obj, filename: str) -> str:
             filename,
             ExtraArgs={
                 "ContentType": file_obj.content_type or "application/octet-stream",
-                "ACL": "public-read",
             },
         )
     except (ClientError, BotoCoreError) as exc:

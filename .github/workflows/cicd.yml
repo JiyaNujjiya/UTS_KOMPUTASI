@@ -69,7 +69,7 @@ jobs:
 
             # Create runtime .env from GitHub Secrets on each deploy.
             cat > .env << EOF
-            SECRET_KEY=${SECRET_KEY}
+            SECRET_KEY=${SECRET_KEY:-dev-secret-key}
             DATABASE_URL=${DATABASE_URL}
             AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
             AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}

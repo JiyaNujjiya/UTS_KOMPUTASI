@@ -18,7 +18,7 @@ load_dotenv()
 app = Flask(__name__)
 
 # Security key for flash messages/session.
-app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-key")
+app.config["SECRET_KEY"] = (os.getenv("SECRET_KEY") or "dev-secret-key").strip() or "dev-secret-key"
 
 # Database URL for AWS RDS (MySQL/PostgreSQL), with SQLite fallback for local dev.
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///ecosweep.db")
