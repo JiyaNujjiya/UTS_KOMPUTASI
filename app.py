@@ -144,8 +144,13 @@ def submit_report():
         flash("File yang diunggah harus berupa gambar.", "danger")
         return redirect(url_for("index"))
 
-    original_name = secure_filename(photo.filename)
-    extension = original_name.rsplit(".", 1)[1].lower()
+    sanitized_name = secure_filename(photo.filename)
+    extension_source = sanitized_name if "." in sanitized_name else photo.filename
+    if "." not in extension_source:
+        flash("Nama file tidak valid. Gunakan file gambar dengan ekstensi yang benar.", "danger")
+        return redirect(url_for("index"))
+
+    extension = extension_source.rsplit(".", 1)[1].lower()
     unique_filename = f"reports/{uuid.uuid4().hex}.{extension}"
 
     try:
