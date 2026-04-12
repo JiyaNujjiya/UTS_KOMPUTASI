@@ -1,0 +1,56 @@
+name: EcoSweep CI/CD
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint syntax
+        run: python -m py_compile app.py models.py s3_utils.py
+
+      - name: Build Docker image
+        run: docker build -t ecosweep:ci .
+
+  deploy-ec2:
+    if: github.ref == 'refs/heads/main'
+    needs: test-and-build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to EC2 via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -e
+            cd /opt/ecosweep
+            git pull origin main
+            docker build -t ecosweep:latest .
+            docker stop ecosweep || true
+            docker rm ecosweep || true
+            docker run -d --name ecosweep \
+              --restart unless-stopped \
+              -p 5000:5000 \
+              --env-file .env \
+              ecosweep:latest
