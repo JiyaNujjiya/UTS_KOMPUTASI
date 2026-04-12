@@ -53,8 +53,19 @@ jobs:
           script: |
             set -e
             echo "[INFO] Starting deploy on EC2"
+            REPO_URL="https://github.com/${{ github.repository }}.git"
+
+            # First deploy bootstrap: create app directory and clone repository.
+            if [ ! -d /opt/ecosweep/.git ]; then
+              echo "[INFO] /opt/ecosweep not initialized, bootstrapping repo"
+              sudo mkdir -p /opt/ecosweep
+              sudo chown -R ${USER}:${USER} /opt/ecosweep
+              git clone "$REPO_URL" /opt/ecosweep
+            fi
+
             cd /opt/ecosweep
-            git pull origin main
+            git fetch origin main
+            git reset --hard origin/main
 
             # Create runtime .env from GitHub Secrets on each deploy.
             cat > .env << EOF
