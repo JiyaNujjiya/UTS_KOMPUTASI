@@ -1,23 +1,26 @@
-# EcoSweep - Smart Waste Management Platform
+# SehatLink - Sistem Booking Layanan Puskesmas
 
 ## Ringkasan Ide
-EcoSweep adalah aplikasi web manajemen persampahan untuk kolaborasi antara warga dan pemerintah daerah.
+SehatLink adalah aplikasi web kesehatan masyarakat untuk layanan booking puskesmas dan monitoring kesehatan lingkungan berbasis cloud.
 
-- Nama aplikasi: EcoSweep
-- Domain: Sistem Manajemen Persampahan
-- Target pengguna: masyarakat, dinas kebersihan, admin pemerintah
+- Nama aplikasi: SehatLink
+- Domain: Sistem Kesehatan Masyarakat
+- Target pengguna: masyarakat, tenaga puskesmas, admin pemerintah
 
-Fokus utama aplikasi bukan hanya pelaporan, tetapi juga visibilitas operasional lapangan lewat dashboard analitik, jadwal publik, dan monitoring tim kebersihan.
+## Fitur Utama
+1. Booking layanan puskesmas oleh warga dengan upload berkas rujukan ke AWS S3.
+2. Dashboard publik berisi status booking, jadwal dokter/poli, serta ringkasan indikator kesehatan masyarakat.
+3. Dashboard admin untuk validasi status booking, kelola jadwal layanan, dan input monitoring penyakit/indikator kesehatan.
 
-## Fitur Unggulan
-1. Pelaporan sampah liar oleh warga dengan upload foto ke AWS S3.
-2. Dashboard publik berisi statistik, grafik tren laporan, jadwal pengangkutan, dan progres tim kebersihan.
-3. Dashboard admin untuk update status laporan, menambah jadwal angkut, serta memonitor progres tim dalam bentuk tabel dan visual progress.
+## Halaman Aplikasi
+1. Halaman portal masyarakat: `/`
+2. Halaman detail booking: `/booking/<booking_id>`
+3. Halaman dashboard admin: `/admin`
 
-## Arsitektur Cloud (Sesuai Ketentuan)
+## Arsitektur Cloud (Sesuai Ketentuan UTS)
 - EC2: host aplikasi Flask + Gunicorn dalam container Docker.
 - RDS: penyimpanan data aplikasi (MySQL/PostgreSQL).
-- S3: penyimpanan file foto laporan.
+- S3: penyimpanan file berkas booking/rujukan.
 - GitHub Actions: pipeline CI/CD build dan deploy ke EC2.
 
 ## Menjalankan Lokal
@@ -36,15 +39,15 @@ Fokus utama aplikasi bukan hanya pelaporan, tetapi juga visibilitas operasional 
 
 ## Menjalankan Dengan Docker
 ```bash
-docker build -t ecosweep .
-docker run -d --name ecosweep -p 5000:5000 --env-file .env ecosweep
+docker build -t sehatlink .
+docker run -d --name sehatlink -p 5000:5000 --env-file .env sehatlink
 ```
 
 ### Catatan penting Docker + MySQL lokal
 Jika MySQL berjalan di host Windows dan aplikasi berjalan di container Docker, jangan gunakan `localhost` pada `DATABASE_URL` di env Docker. Gunakan host berikut:
 
 ```env
-DATABASE_URL=mysql+pymysql://root:@host.docker.internal:3306/ecosweep_db
+DATABASE_URL=mysql+pymysql://root:@host.docker.internal:3306/sehatlink_db
 ```
 
 Praktik yang disarankan:
@@ -52,7 +55,7 @@ Praktik yang disarankan:
 2. Jalankan container dengan env file tersebut:
 
 ```bash
-docker run -d --name ecosweep -p 5000:5000 --env-file .env.docker ecosweep
+docker run -d --name sehatlink -p 5000:5000 --env-file .env.docker sehatlink
 ```
 
 File `.env` tidak ikut dimasukkan ke image karena dikecualikan oleh `.dockerignore`.
@@ -61,5 +64,11 @@ File `.env` tidak ikut dimasukkan ke image karena dikecualikan oleh `.dockerigno
 - `EC2_HOST`
 - `EC2_USER`
 - `EC2_SSH_KEY`
+- `DATABASE_URL`
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+- `AWS_REGION`
+- `S3_BUCKET_NAME`
+- `SECRET_KEY`
 
 Tambahkan juga `.env` pada server EC2 agar konfigurasi AWS RDS/S3 terbaca saat container dijalankan.

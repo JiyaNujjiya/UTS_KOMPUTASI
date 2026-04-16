@@ -3,261 +3,308 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ app_name }} - Portal Warga</title>
+    <title>{{ app_name }} | Lobi Layanan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <style>
         :root {
-            --eco-bg: #f4f7ec;
-            --eco-ink: #1f2a1f;
-            --eco-soft: #6a786a;
-            --eco-primary: #217a45;
-            --eco-accent: #ff8f3c;
-            --eco-card: #ffffff;
+            --ink: #192026;
+            --paper: #f8f7f3;
+            --mint: #b9ead4;
+            --sea: #2d8c7f;
+            --sun: #ffb84d;
+            --berry: #d94f70;
+            --card: #ffffff;
         }
 
         body {
-            font-family: "Manrope", sans-serif;
+            font-family: "Space Grotesk", sans-serif;
+            color: var(--ink);
             background:
-                radial-gradient(circle at 10% 10%, rgba(33, 122, 69, 0.16), transparent 35%),
-                radial-gradient(circle at 90% 20%, rgba(255, 143, 60, 0.16), transparent 32%),
-                var(--eco-bg);
-            color: var(--eco-ink);
+                linear-gradient(160deg, rgba(185, 234, 212, 0.35), rgba(255, 184, 77, 0.22)),
+                var(--paper);
+            min-height: 100vh;
+        }
+
+        .site-shell {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 1.25rem;
+        }
+
+        .masthead {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 1rem;
+        }
+
+        .panel {
+            border-radius: 24px;
+            background: var(--card);
+            border: 1px solid rgba(25, 32, 38, 0.1);
+            box-shadow: 0 14px 26px rgba(25, 32, 38, 0.08);
         }
 
         .hero {
-            border-radius: 24px;
-            background: linear-gradient(135deg, #e7f6e6 0%, #fef7eb 100%);
-            border: 1px solid rgba(33, 122, 69, 0.14);
-            box-shadow: 0 22px 40px rgba(31, 42, 31, 0.08);
+            padding: 1.7rem;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(45, 140, 127, 0.2), transparent 45%),
+                radial-gradient(circle at 95% 10%, rgba(217, 79, 112, 0.18), transparent 36%),
+                #ffffff;
         }
 
-        .metric-card,
-        .glass-card {
-            border-radius: 18px;
-            border: 1px solid rgba(31, 42, 31, 0.1);
-            background: var(--eco-card);
-            box-shadow: 0 10px 22px rgba(31, 42, 31, 0.06);
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.8rem;
         }
 
-        .metric-value {
-            font-size: 1.6rem;
-            font-weight: 800;
+        .kpi {
+            padding: 1rem;
+            border-radius: 16px;
+            background: #fbfbfa;
+            border: 1px solid rgba(25, 32, 38, 0.08);
         }
 
-        .section-title {
-            font-weight: 800;
-            letter-spacing: 0.01em;
+        .kpi h3 {
+            font-size: 0.82rem;
+            margin: 0;
+            color: #5a646d;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
-        .text-soft {
-            color: var(--eco-soft);
+        .kpi .num {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 0.3rem;
         }
 
-        .status-chip {
-            border-radius: 999px;
-            padding: 0.25rem 0.65rem;
-            font-size: 0.78rem;
+        .layout {
+            margin-top: 1rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .section {
+            padding: 1.3rem;
+        }
+
+        .section h2 {
+            font-size: 1.05rem;
+            margin-bottom: 0.9rem;
             font-weight: 700;
         }
 
-        .chip-open { background: rgba(220, 53, 69, 0.14); color: #b42334; }
-        .chip-progress { background: rgba(255, 193, 7, 0.2); color: #956500; }
-        .chip-done { background: rgba(25, 135, 84, 0.16); color: #176a42; }
+        .table th {
+            font-size: 0.76rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: #63707a;
+        }
+
+        .badge-soft {
+            border-radius: 999px;
+            padding: 0.2rem 0.62rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .s1 { background: rgba(13, 110, 253, 0.12); color: #0d4fb2; }
+        .s2 { background: rgba(25, 135, 84, 0.16); color: #175f3f; }
+        .s3 { background: rgba(45, 140, 127, 0.18); color: #1f6c61; }
+        .s4 { background: rgba(217, 79, 112, 0.16); color: #a22e4a; }
+
+        .service-rail {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.7rem;
+            margin-top: 0.8rem;
+        }
+
+        .service-box {
+            border-radius: 14px;
+            border: 1px solid rgba(25, 32, 38, 0.08);
+            padding: 0.8rem;
+            background: #fff;
+        }
+
+        @media (max-width: 992px) {
+            .masthead,
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .kpi-grid,
+            .service-rail {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="container py-4 py-lg-5">
-        <section class="hero p-4 p-lg-5 mb-4">
-            <div class="row g-4 align-items-center">
-                <div class="col-lg-7">
-                    <div class="d-inline-flex align-items-center px-3 py-1 rounded-pill bg-white border mb-3">
-                        <strong class="small text-success">Sistem Manajemen Persampahan Kota</strong>
-                    </div>
-                    <h1 class="display-6 fw-bold mb-3">{{ app_name }}: dari laporan warga jadi aksi lapangan nyata</h1>
-                    <p class="text-soft mb-3">Target pengguna: {{ target_users }}. Portal ini menggabungkan pelaporan sampah liar, jadwal pengangkutan terpublikasi, dan monitoring tim kebersihan secara real-time.</p>
-                    <div class="d-flex gap-2 flex-wrap">
-                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-dark px-4">Masuk Dashboard Admin</a>
-                        <a href="#form-laporan" class="btn btn-outline-success px-4">Buat Laporan Baru</a>
-                    </div>
+    <main class="site-shell">
+        <section class="masthead">
+            <article class="panel hero">
+                <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+                    <span class="badge text-bg-dark">Sistem Kesehatan Masyarakat</span>
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-sm btn-outline-dark">Dashboard Admin</a>
                 </div>
-                <div class="col-lg-5">
-                    <div class="glass-card p-3">
-                        <canvas id="weeklyTrendChart" height="180"></canvas>
-                    </div>
+                <h1 class="display-6 fw-bold">{{ app_name }} Booking Layanan Puskesmas</h1>
+                <p class="mb-2">Portal untuk masyarakat melakukan booking layanan, upload berkas rujukan ke S3, dan melihat status penanganan secara transparan.</p>
+                <p class="mb-0 small text-secondary">Target pengguna: {{ target_users }}</p>
+                <div class="service-rail">
+                    <div class="service-box"><strong>Booking Online</strong><div class="small text-secondary">Antrean layanan lebih terukur.</div></div>
+                    <div class="service-box"><strong>Upload Berkas</strong><div class="small text-secondary">Berkas rujukan tersimpan di S3.</div></div>
+                    <div class="service-box"><strong>Jadwal Poli</strong><div class="small text-secondary">Publik bisa cek jadwal mingguan.</div></div>
+                    <div class="service-box"><strong>Monitoring Wilayah</strong><div class="small text-secondary">Indikator kesehatan masyarakat.</div></div>
                 </div>
-            </div>
+            </article>
+
+            <aside class="panel section">
+                <h2>Tren Booking 7 Hari</h2>
+                <canvas id="trendChart" height="220"></canvas>
+            </aside>
         </section>
 
-        <section class="row g-3 mb-4">
-            <div class="col-6 col-lg-3">
-                <div class="metric-card p-3 h-100">
-                    <div class="text-soft small">Total Laporan</div>
-                    <div class="metric-value">{{ total_reports }}</div>
-                </div>
-            </div>
-            <div class="col-6 col-lg-3">
-                <div class="metric-card p-3 h-100">
-                    <div class="text-soft small">Belum Ditangani</div>
-                    <div class="metric-value text-danger">{{ status_counts['Belum Ditangani'] }}</div>
-                </div>
-            </div>
-            <div class="col-6 col-lg-3">
-                <div class="metric-card p-3 h-100">
-                    <div class="text-soft small">Sedang Dibersihkan</div>
-                    <div class="metric-value" style="color:#9a6a00;">{{ status_counts['Sedang Dibersihkan'] }}</div>
-                </div>
-            </div>
-            <div class="col-6 col-lg-3">
-                <div class="metric-card p-3 h-100">
-                    <div class="text-soft small">Selesai</div>
-                    <div class="metric-value text-success">{{ status_counts['Selesai'] }}</div>
-                </div>
+        <section class="panel section mt-3">
+            <div class="kpi-grid">
+                <div class="kpi"><h3>Total Booking</h3><div class="num">{{ total_bookings }}</div></div>
+                <div class="kpi"><h3>Diajukan</h3><div class="num text-primary">{{ status_counts['Diajukan'] }}</div></div>
+                <div class="kpi"><h3>Terverifikasi</h3><div class="num" style="color: var(--sea);">{{ status_counts['Terverifikasi'] }}</div></div>
+                <div class="kpi"><h3>Selesai Dilayani</h3><div class="num" style="color: var(--sun);">{{ status_counts['Selesai Dilayani'] }}</div></div>
             </div>
         </section>
 
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
-                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    <div class="alert alert-{{ category }} alert-dismissible fade show mt-3" role="alert">
                         {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
                 {% endfor %}
             {% endif %}
         {% endwith %}
 
-        <section class="row g-4">
-            <div class="col-xl-5" id="form-laporan">
-                <div class="glass-card p-4 h-100">
-                    <h2 class="h4 section-title mb-2">Kirim Laporan Baru</h2>
-                    <p class="text-soft small mb-3">Upload foto ke S3 otomatis lalu simpan data ke RDS.</p>
-                    <form action="{{ url_for('submit_report') }}" method="POST" enctype="multipart/form-data">
-                        <div class="mb-3">
-                            <label for="reporter_name" class="form-label">Nama Pelapor</label>
-                            <input type="text" class="form-control" id="reporter_name" name="reporter_name" maxlength="100" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="location" class="form-label">Lokasi</label>
-                            <input type="text" class="form-control" id="location" name="location" maxlength="255" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="description" class="form-label">Deskripsi</label>
-                            <textarea class="form-control" id="description" name="description" rows="4" placeholder="Contoh: sampah menumpuk di bahu jalan dekat pasar"></textarea>
-                        </div>
-                        <div class="mb-3">
-                            <label for="photo" class="form-label">Upload Foto</label>
-                            <input class="form-control" type="file" id="photo" name="photo" accept="image/*" required>
-                        </div>
-                        <button type="submit" class="btn btn-success w-100">Kirim Laporan Sekarang</button>
-                    </form>
-                </div>
-            </div>
-
-            <div class="col-xl-7">
-                <div class="glass-card p-4 mb-4">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h2 class="h5 section-title mb-0">Laporan Terbaru Warga</h2>
-                        <span class="small text-soft">Update real-time</span>
+        <section class="layout mt-3">
+            <article class="panel section" id="booking-form">
+                <h2>Ajukan Booking Baru</h2>
+                <form action="{{ url_for('submit_booking') }}" method="POST" enctype="multipart/form-data" class="row g-2">
+                    <div class="col-12"><input class="form-control" name="patient_name" maxlength="120" placeholder="Nama pasien" required></div>
+                    <div class="col-md-6"><input class="form-control" name="national_id" minlength="8" maxlength="30" placeholder="NIK" required></div>
+                    <div class="col-md-6">
+                        <select class="form-select" name="service_unit" required>
+                            <option value="">Pilih poli</option>
+                            <option value="Poli Umum">Poli Umum</option>
+                            <option value="Poli Gigi">Poli Gigi</option>
+                            <option value="Poli Ibu dan Anak">Poli Ibu dan Anak</option>
+                            <option value="Poli Lansia">Poli Lansia</option>
+                            <option value="Imunisasi">Imunisasi</option>
+                        </select>
                     </div>
-                    <div class="table-responsive">
-                        <table class="table table-sm align-middle mb-0">
-                            <thead>
+                    <div class="col-md-6"><input type="date" class="form-control" name="booking_date" required></div>
+                    <div class="col-md-6"><input type="file" class="form-control" name="referral_file" accept=".png,.jpg,.jpeg,.webp,.pdf" required></div>
+                    <div class="col-12"><textarea class="form-control" name="complaint" rows="3" placeholder="Keluhan singkat"></textarea></div>
+                    <div class="col-12"><button class="btn btn-dark w-100" type="submit">Kirim Booking</button></div>
+                </form>
+            </article>
+
+            <article class="panel section">
+                <h2>Booking Terbaru</h2>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead><tr><th>Pasien</th><th>Poli</th><th>Status</th><th>Detail</th></tr></thead>
+                        <tbody>
+                            {% for booking in latest_bookings %}
                                 <tr>
-                                    <th>Nama</th>
-                                    <th>Lokasi</th>
-                                    <th>Status</th>
-                                    <th>Foto</th>
+                                    <td>{{ booking.patient_name }}</td>
+                                    <td>{{ booking.service_unit }}</td>
+                                    <td>
+                                        {% if booking.status == 'Diajukan' %}
+                                            <span class="badge-soft s1">{{ booking.status }}</span>
+                                        {% elif booking.status == 'Terverifikasi' %}
+                                            <span class="badge-soft s2">{{ booking.status }}</span>
+                                        {% elif booking.status == 'Selesai Dilayani' %}
+                                            <span class="badge-soft s3">{{ booking.status }}</span>
+                                        {% else %}
+                                            <span class="badge-soft s4">{{ booking.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td><a href="{{ url_for('booking_detail', booking_id=booking.id) }}">Lihat</a></td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                {% for report in latest_reports %}
-                                    <tr>
-                                        <td>{{ report.reporter_name }}</td>
-                                        <td>{{ report.location }}</td>
-                                        <td>
-                                            {% if report.status == 'Belum Ditangani' %}
-                                                <span class="status-chip chip-open">{{ report.status }}</span>
-                                            {% elif report.status == 'Sedang Dibersihkan' %}
-                                                <span class="status-chip chip-progress">{{ report.status }}</span>
-                                            {% else %}
-                                                <span class="status-chip chip-done">{{ report.status }}</span>
-                                            {% endif %}
-                                        </td>
-                                        <td><a href="{{ report.photo_url }}" target="_blank" rel="noopener noreferrer">Buka</a></td>
-                                    </tr>
-                                {% else %}
-                                    <tr><td colspan="4" class="text-soft">Belum ada laporan.</td></tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="row g-4">
-                    <div class="col-lg-6">
-                        <div class="glass-card p-4 h-100">
-                            <h3 class="h6 section-title">Jadwal Pengangkutan</h3>
-                            <ul class="list-group list-group-flush">
-                                {% for schedule in schedules %}
-                                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
-                                        <div>
-                                            <div class="fw-semibold">{{ schedule.area_name }}</div>
-                                            <div class="small text-soft">{{ schedule.notes or 'Rute reguler kebersihan' }}</div>
-                                        </div>
-                                        <span class="badge text-bg-light border">{{ schedule.pickup_day }} {{ schedule.pickup_time }}</span>
-                                    </li>
-                                {% else %}
-                                    <li class="list-group-item px-0 text-soft">Belum ada jadwal.</li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-6">
-                        <div class="glass-card p-4 h-100">
-                            <h3 class="h6 section-title">Monitoring Tim Kebersihan</h3>
-                            {% for crew in crews %}
-                                <div class="mb-3">
-                                    <div class="d-flex justify-content-between small mb-1">
-                                        <span class="fw-semibold">{{ crew.crew_name }} - {{ crew.area_name }}</span>
-                                        <span>{{ crew.progress_percent }}%</span>
-                                    </div>
-                                    <div class="progress" role="progressbar" aria-valuenow="{{ crew.progress_percent }}" aria-valuemin="0" aria-valuemax="100">
-                                        <div class="progress-bar bg-success" style="width: {{ crew.progress_percent }}%"></div>
-                                    </div>
-                                    <div class="small text-soft mt-1">{{ crew.activity_status }}</div>
-                                </div>
                             {% else %}
-                                <p class="text-soft mb-0">Belum ada aktivitas tim.</p>
+                                <tr><td colspan="4" class="text-secondary">Belum ada data booking.</td></tr>
                             {% endfor %}
-                        </div>
-                    </div>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
+            </article>
         </section>
-    </div>
+
+        <section class="layout mt-3">
+            <article class="panel section">
+                <h2>Jadwal Dokter dan Poli</h2>
+                <ul class="list-group list-group-flush">
+                    {% for schedule in schedules %}
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span><strong>{{ schedule.poli_name }}</strong> - {{ schedule.doctor_name }}</span>
+                            <span class="small text-secondary">{{ schedule.day_name }} {{ schedule.start_time }}-{{ schedule.end_time }}</span>
+                        </li>
+                    {% else %}
+                        <li class="list-group-item px-0 text-secondary">Belum ada jadwal.</li>
+                    {% endfor %}
+                </ul>
+            </article>
+
+            <article class="panel section">
+                <h2>Monitoring Kesehatan Wilayah</h2>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead><tr><th>Area</th><th>Indikator</th><th>Kasus</th><th>Level</th></tr></thead>
+                        <tbody>
+                            {% for item in health_records %}
+                                <tr>
+                                    <td>{{ item.area_name }}</td>
+                                    <td>{{ item.indicator_name }}</td>
+                                    <td>{{ item.case_count }}</td>
+                                    <td>{{ item.alert_level }}</td>
+                                </tr>
+                            {% else %}
+                                <tr><td colspan="4" class="text-secondary">Belum ada data monitoring.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        const weeklyCtx = document.getElementById("weeklyTrendChart");
-        if (weeklyCtx) {
-            new Chart(weeklyCtx, {
-                type: "line",
+        const trend = document.getElementById("trendChart");
+        if (trend) {
+            new Chart(trend, {
+                type: "bar",
                 data: {
                     labels: {{ weekly_labels|tojson }},
                     datasets: [{
-                        label: "Laporan per Hari",
+                        label: "Booking",
                         data: {{ weekly_values|tojson }},
-                        tension: 0.35,
-                        borderColor: "#217a45",
-                        backgroundColor: "rgba(33, 122, 69, 0.15)",
-                        fill: true,
-                        pointRadius: 3,
-                        pointBackgroundColor: "#ff8f3c"
+                        borderRadius: 8,
+                        backgroundColor: [
+                            "rgba(45,140,127,0.7)",
+                            "rgba(45,140,127,0.7)",
+                            "rgba(45,140,127,0.7)",
+                            "rgba(45,140,127,0.7)",
+                            "rgba(45,140,127,0.7)",
+                            "rgba(45,140,127,0.7)",
+                            "rgba(217,79,112,0.72)"
+                        ]
                     }]
                 },
                 options: {

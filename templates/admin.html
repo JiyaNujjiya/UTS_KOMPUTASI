@@ -3,197 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ app_name }} - Command Center Admin</title>
+    <title>{{ app_name }} | Control Room</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <style>
         :root {
-            --admin-bg: #f2f4f8;
-            --admin-card: #ffffff;
-            --admin-primary: #0f5f7b;
-            --admin-highlight: #ff7c43;
-            --admin-dark: #1d2530;
-            --admin-soft: #6b7380;
+            --bg: #f2f0ff;
+            --ink: #151823;
+            --slate: #596175;
+            --panel: #ffffff;
+            --line: rgba(21, 24, 35, 0.12);
+            --navy: #2b365f;
+            --teal: #127a77;
+            --rose: #d94f70;
         }
 
         body {
-            font-family: "Manrope", sans-serif;
+            margin: 0;
+            font-family: "Space Grotesk", sans-serif;
+            color: var(--ink);
             background:
-                radial-gradient(circle at 85% 0%, rgba(15, 95, 123, 0.12), transparent 38%),
-                radial-gradient(circle at 0% 90%, rgba(255, 124, 67, 0.12), transparent 35%),
-                var(--admin-bg);
-            color: var(--admin-dark);
+                radial-gradient(circle at 90% 10%, rgba(18, 122, 119, 0.18), transparent 35%),
+                radial-gradient(circle at 10% 90%, rgba(217, 79, 112, 0.18), transparent 35%),
+                var(--bg);
         }
 
-        .top-shell {
-            border-radius: 24px;
-            background: linear-gradient(120deg, #e8f3f7 0%, #fff3ec 100%);
-            border: 1px solid rgba(15, 95, 123, 0.15);
-            box-shadow: 0 18px 36px rgba(29, 37, 48, 0.08);
+        .wrap {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 1rem;
         }
 
-        .card-soft {
-            background: var(--admin-card);
-            border: 1px solid rgba(29, 37, 48, 0.1);
-            border-radius: 18px;
-            box-shadow: 0 8px 20px rgba(29, 37, 48, 0.05);
+        .sidebar,
+        .panel {
+            border-radius: 22px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            box-shadow: 0 10px 25px rgba(21, 24, 35, 0.08);
         }
 
-        .metric-value {
-            font-weight: 800;
-            font-size: 1.7rem;
+        .sidebar {
+            padding: 1.2rem;
+            position: sticky;
+            top: 1rem;
+            height: fit-content;
         }
 
-        .text-soft {
-            color: var(--admin-soft);
+        .brand {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .stat-stack {
+            display: grid;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+
+        .stat {
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: #fcfcff;
+            padding: 0.75rem;
+        }
+
+        .stat .label {
+            color: var(--slate);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .stat .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 0.2rem;
+        }
+
+        .main {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .panel {
+            padding: 1.1rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .table th {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            color: #64708a;
+        }
+
+        @media (max-width: 1000px) {
+            .wrap { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .grid-2 { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <div class="container py-4 py-lg-5">
-        <section class="top-shell p-4 p-lg-5 mb-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="wrap">
+        <aside class="sidebar">
+            <div class="brand">{{ app_name }} Control Room</div>
+            <p class="small text-secondary mb-2">Kelola seluruh proses layanan kesehatan dari satu panel admin.</p>
+            <a href="{{ url_for('index') }}" class="btn btn-dark btn-sm w-100 mb-2">Kembali ke Portal</a>
+            <div class="stat-stack">
+                <div class="stat"><div class="label">Total Booking</div><div class="value">{{ total_bookings }}</div></div>
+                <div class="stat"><div class="label">Jadwal Aktif</div><div class="value" style="color:var(--teal);">{{ total_schedules }}</div></div>
+                <div class="stat"><div class="label">Data Monitoring</div><div class="value">{{ total_health_records }}</div></div>
+                <div class="stat"><div class="label">Alert Wilayah</div><div class="value" style="color:var(--rose);">{{ alert_count }}</div></div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="panel grid-2">
                 <div>
-                    <div class="small text-soft">Command Center</div>
-                    <h1 class="h3 mb-1 fw-bold">{{ app_name }} Admin Intelligence Dashboard</h1>
-                    <p class="mb-0 text-soft">Pantau pelaporan warga, atur jadwal, dan kendalikan progres petugas kebersihan dari satu panel.</p>
+                    <h2 class="h6 mb-2">Tren Booking</h2>
+                    <canvas id="trendChart" height="145"></canvas>
                 </div>
-                <a href="{{ url_for('index') }}" class="btn btn-dark">Kembali ke Portal Warga</a>
-            </div>
-        </section>
+                <div>
+                    <h2 class="h6 mb-2">Status Booking</h2>
+                    <canvas id="statusChart" height="145"></canvas>
+                </div>
+            </section>
 
-        <section class="row g-3 mb-4">
-            <div class="col-6 col-xl-3">
-                <div class="card-soft p-3 h-100">
-                    <div class="text-soft small">Total Laporan</div>
-                    <div class="metric-value">{{ total_reports }}</div>
-                </div>
-            </div>
-            <div class="col-6 col-xl-3">
-                <div class="card-soft p-3 h-100">
-                    <div class="text-soft small">Jadwal Aktif</div>
-                    <div class="metric-value" style="color:var(--admin-primary);">{{ total_schedules }}</div>
-                </div>
-            </div>
-            <div class="col-6 col-xl-3">
-                <div class="card-soft p-3 h-100">
-                    <div class="text-soft small">Tim Terpantau</div>
-                    <div class="metric-value">{{ total_crews }}</div>
-                </div>
-            </div>
-            <div class="col-6 col-xl-3">
-                <div class="card-soft p-3 h-100">
-                    <div class="text-soft small">Rata-rata Progres Tim</div>
-                    <div class="metric-value" style="color:var(--admin-highlight);">{{ avg_progress }}%</div>
-                </div>
-            </div>
-        </section>
-
-        <section class="row g-4 mb-4">
-            <div class="col-xl-7">
-                <div class="card-soft p-4 h-100">
-                    <h2 class="h6 fw-bold">Tren Laporan 7 Hari</h2>
-                    <canvas id="reportTrendChart" height="130"></canvas>
-                </div>
-            </div>
-            <div class="col-xl-5">
-                <div class="card-soft p-4 h-100">
-                    <h2 class="h6 fw-bold">Distribusi Status Laporan</h2>
-                    <canvas id="statusPieChart" height="160"></canvas>
-                </div>
-            </div>
-        </section>
-
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-
-        <section class="card-soft p-4 mb-4">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="h5 fw-bold mb-0">Manajemen Laporan Warga</h2>
-                <span class="small text-soft">Sumber data dari RDS, foto tersimpan di S3</span>
-            </div>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nama</th>
-                            <th>Lokasi</th>
-                            <th>Deskripsi</th>
-                            <th>Foto</th>
-                            <th>Status</th>
-                            <th>Dibuat</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for report in reports %}
-                            <tr>
-                                <td>{{ report.id }}</td>
-                                <td>{{ report.reporter_name }}</td>
-                                <td>{{ report.location }}</td>
-                                <td>{{ report.description or '-' }}</td>
-                                <td><a href="{{ report.photo_url }}" target="_blank" rel="noopener noreferrer">Lihat Foto</a></td>
-                                <td>
-                                    {% if report.status == 'Belum Ditangani' %}
-                                        <span class="badge text-bg-danger">{{ report.status }}</span>
-                                    {% elif report.status == 'Sedang Dibersihkan' %}
-                                        <span class="badge text-bg-warning">{{ report.status }}</span>
-                                    {% else %}
-                                        <span class="badge text-bg-success">{{ report.status }}</span>
-                                    {% endif %}
-                                </td>
-                                <td>{{ report.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
-                                <td>
-                                    <div class="d-flex gap-2">
-                                    <form action="{{ url_for('update_status', id=report.id) }}" method="POST" class="d-flex gap-2">
-                                        <select class="form-select form-select-sm" name="status" required>
-                                            {% for status in report_statuses %}
-                                                <option value="{{ status }}" {% if report.status == status %}selected{% endif %}>{{ status }}</option>
-                                            {% endfor %}
-                                        </select>
-                                        <button type="submit" class="btn btn-sm btn-primary">Update</button>
-                                    </form>
-                                    <form action="{{ url_for('delete_report', id=report.id) }}" method="POST" onsubmit="return confirm('Hapus laporan ini?');">
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
-                                    </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        {% else %}
-                            <tr>
-                                <td colspan="8" class="text-center text-soft py-4">Belum ada laporan masuk.</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <section class="row g-4 mb-4">
-            <div class="col-xl-5">
-                <div class="card-soft p-4 h-100">
-                    <h2 class="h5 fw-bold">Tambah Jadwal Angkut</h2>
-                    <form action="{{ url_for('add_schedule') }}" method="POST" class="row g-2">
-                        <div class="col-12">
-                            <label class="form-label small">Nama Area</label>
-                            <input class="form-control" name="area_name" maxlength="120" required>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                         </div>
-                        <div class="col-md-6">
-                            <label class="form-label small">Hari</label>
-                            <select class="form-select" name="pickup_day" required>
-                                <option value="">Pilih hari</option>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <section class="panel">
+                <h2 class="h6 mb-3">Antrian Booking Pasien</h2>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Pasien</th><th>NIK</th><th>Poli</th><th>Tanggal</th><th>Berkas</th><th>Status</th><th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                                <tr>
+                                    <td>{{ booking.patient_name }}</td>
+                                    <td>{{ booking.national_id }}</td>
+                                    <td>{{ booking.service_unit }}</td>
+                                    <td>{{ booking.booking_date.strftime('%Y-%m-%d') }}</td>
+                                    <td><a href="{{ booking.referral_url }}" target="_blank" rel="noopener noreferrer">Lihat</a></td>
+                                    <td>{{ booking.status }}</td>
+                                    <td>
+                                        <div class="d-flex gap-2 flex-wrap">
+                                            <form action="{{ url_for('update_booking_status', booking_id=booking.id) }}" method="POST" class="d-flex gap-2">
+                                                <select class="form-select form-select-sm" name="status" required>
+                                                    {% for status in booking_statuses %}
+                                                        <option value="{{ status }}" {% if booking.status == status %}selected{% endif %}>{{ status }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                                <button class="btn btn-sm btn-primary" type="submit">Update</button>
+                                            </form>
+                                            <a class="btn btn-sm btn-outline-dark" href="{{ url_for('booking_detail', booking_id=booking.id) }}">Detail</a>
+                                            <form action="{{ url_for('delete_booking', booking_id=booking.id) }}" method="POST" onsubmit="return confirm('Hapus booking ini?');">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr><td colspan="7" class="text-secondary">Belum ada booking masuk.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="grid-2">
+                <article class="panel">
+                    <h2 class="h6 mb-3">Kelola Jadwal Layanan</h2>
+                    <form action="{{ url_for('add_schedule') }}" method="POST" class="row g-2 mb-3">
+                        <div class="col-12"><input class="form-control" name="poli_name" placeholder="Nama poli" required></div>
+                        <div class="col-12"><input class="form-control" name="doctor_name" placeholder="Nama dokter" required></div>
+                        <div class="col-md-4">
+                            <select class="form-select" name="day_name" required>
+                                <option value="">Hari</option>
                                 <option value="Senin">Senin</option>
                                 <option value="Selasa">Selasa</option>
                                 <option value="Rabu">Rabu</option>
@@ -203,171 +213,113 @@
                                 <option value="Minggu">Minggu</option>
                             </select>
                         </div>
-                        <div class="col-md-6">
-                            <label class="form-label small">Jam Angkut</label>
-                            <input type="time" class="form-control" name="pickup_time" required>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label small">Catatan</label>
-                            <input class="form-control" name="notes" maxlength="255" placeholder="Contoh: titik kumpul RW 08">
-                        </div>
-                        <div class="col-12"><button type="submit" class="btn btn-primary w-100">Simpan Jadwal</button></div>
+                        <div class="col-md-4"><input type="time" class="form-control" name="start_time" required></div>
+                        <div class="col-md-4"><input type="time" class="form-control" name="end_time" required></div>
+                        <div class="col-md-4"><input type="number" min="1" class="form-control" name="daily_quota" value="20" required></div>
+                        <div class="col-md-8"><input class="form-control" name="notes" placeholder="Catatan"></div>
+                        <div class="col-12"><button class="btn btn-outline-primary w-100" type="submit">Tambah Jadwal</button></div>
                     </form>
-
-                    <hr>
-
                     <div class="table-responsive">
                         <table class="table table-sm align-middle mb-0">
-                            <thead><tr><th>Area</th><th>Hari</th><th>Jam</th><th>Catatan</th><th>Aksi</th></tr></thead>
+                            <thead><tr><th>Poli</th><th>Dokter</th><th>Hari</th><th>Jam</th><th></th></tr></thead>
                             <tbody>
                                 {% for schedule in schedules %}
                                     <tr>
+                                        <td>{{ schedule.poli_name }}</td>
+                                        <td>{{ schedule.doctor_name }}</td>
+                                        <td>{{ schedule.day_name }}</td>
+                                        <td>{{ schedule.start_time }}-{{ schedule.end_time }}</td>
                                         <td>
-                                            <input form="schedule-form-{{ schedule.id }}" class="form-control form-control-sm" name="area_name" value="{{ schedule.area_name }}" required>
-                                        </td>
-                                        <td>
-                                            <select form="schedule-form-{{ schedule.id }}" class="form-select form-select-sm" name="pickup_day" required>
-                                                <option value="Senin" {% if schedule.pickup_day == 'Senin' %}selected{% endif %}>Senin</option>
-                                                <option value="Selasa" {% if schedule.pickup_day == 'Selasa' %}selected{% endif %}>Selasa</option>
-                                                <option value="Rabu" {% if schedule.pickup_day == 'Rabu' %}selected{% endif %}>Rabu</option>
-                                                <option value="Kamis" {% if schedule.pickup_day == 'Kamis' %}selected{% endif %}>Kamis</option>
-                                                <option value="Jumat" {% if schedule.pickup_day == 'Jumat' %}selected{% endif %}>Jumat</option>
-                                                <option value="Sabtu" {% if schedule.pickup_day == 'Sabtu' %}selected{% endif %}>Sabtu</option>
-                                                <option value="Minggu" {% if schedule.pickup_day == 'Minggu' %}selected{% endif %}>Minggu</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <input form="schedule-form-{{ schedule.id }}" class="form-control form-control-sm" name="pickup_time" value="{{ schedule.pickup_time }}" required>
-                                        </td>
-                                        <td>
-                                            <input form="schedule-form-{{ schedule.id }}" class="form-control form-control-sm" name="notes" value="{{ schedule.notes or '' }}">
-                                        </td>
-                                        <td>
-                                            <div class="d-flex gap-2">
-                                                <form id="schedule-form-{{ schedule.id }}" action="{{ url_for('update_schedule', id=schedule.id) }}" method="POST">
-                                                    <button class="btn btn-sm btn-primary" type="submit">Update</button>
-                                                </form>
-                                                <form action="{{ url_for('delete_schedule', id=schedule.id) }}" method="POST" onsubmit="return confirm('Hapus jadwal ini?');">
-                                                    <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
-                                                </form>
-                                            </div>
+                                            <form action="{{ url_for('delete_schedule', schedule_id=schedule.id) }}" method="POST" onsubmit="return confirm('Hapus jadwal?');">
+                                                <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+                                            </form>
                                         </td>
                                     </tr>
                                 {% else %}
-                                    <tr><td colspan="5" class="text-soft">Belum ada jadwal.</td></tr>
+                                    <tr><td colspan="5" class="text-secondary">Belum ada jadwal.</td></tr>
                                 {% endfor %}
                             </tbody>
                         </table>
                     </div>
-                </div>
-            </div>
+                </article>
 
-            <div class="col-xl-7">
-                <div class="card-soft p-4 h-100">
-                    <h2 class="h5 fw-bold">Monitoring Tim Kebersihan</h2>
-                    <form action="{{ url_for('add_crew_activity') }}" method="POST" class="row g-2 mb-3">
-                        <div class="col-md-4"><input class="form-control" name="crew_name" placeholder="Nama tim" required></div>
-                        <div class="col-md-4"><input class="form-control" name="area_name" placeholder="Area kerja" required></div>
-                        <div class="col-md-2"><input class="form-control" name="progress_percent" type="number" min="0" max="100" value="0" required></div>
-                        <div class="col-md-2">
-                            <select class="form-select" name="activity_status" required>
-                                {% for status in crew_statuses %}
-                                    <option value="{{ status }}">{{ status }}</option>
+                <article class="panel">
+                    <h2 class="h6 mb-3">Monitoring Kesehatan Wilayah</h2>
+                    <form action="{{ url_for('add_health_record') }}" method="POST" class="row g-2 mb-3">
+                        <div class="col-md-6"><input class="form-control" name="area_name" placeholder="Area/Kelurahan" required></div>
+                        <div class="col-md-6"><input class="form-control" name="indicator_name" placeholder="Indikator penyakit" required></div>
+                        <div class="col-md-3"><input class="form-control" type="number" min="0" name="case_count" value="0" required></div>
+                        <div class="col-md-5">
+                            <select class="form-select" name="alert_level" required>
+                                {% for level in health_levels %}
+                                    <option value="{{ level }}">{{ level }}</option>
                                 {% endfor %}
                             </select>
                         </div>
-                        <div class="col-12"><button type="submit" class="btn btn-outline-primary w-100">Tambah Aktivitas Tim</button></div>
+                        <div class="col-md-4"><input type="date" class="form-control" name="report_date" required></div>
+                        <div class="col-12"><input class="form-control" name="notes" placeholder="Catatan"></div>
+                        <div class="col-12"><button class="btn btn-outline-dark w-100" type="submit">Tambah Data</button></div>
                     </form>
-
                     <div class="table-responsive">
                         <table class="table table-sm align-middle mb-0">
-                            <thead>
-                                <tr>
-                                    <th>Tim</th>
-                                    <th>Area</th>
-                                    <th>Progress</th>
-                                    <th>Status</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
+                            <thead><tr><th>Tanggal</th><th>Area</th><th>Indikator</th><th>Kasus</th><th>Level</th><th></th></tr></thead>
                             <tbody>
-                                {% for crew in crews %}
+                                {% for item in health_records %}
                                     <tr>
-                                        <td>{{ crew.crew_name }}</td>
-                                        <td>{{ crew.area_name }}</td>
-                                        <td style="min-width:170px;">
-                                            <div class="progress" role="progressbar" aria-valuenow="{{ crew.progress_percent }}" aria-valuemin="0" aria-valuemax="100">
-                                                <div class="progress-bar" style="width: {{ crew.progress_percent }}%">{{ crew.progress_percent }}%</div>
-                                            </div>
-                                        </td>
-                                        <td>{{ crew.activity_status }}</td>
+                                        <td>{{ item.report_date.strftime('%Y-%m-%d') }}</td>
+                                        <td>{{ item.area_name }}</td>
+                                        <td>{{ item.indicator_name }}</td>
+                                        <td>{{ item.case_count }}</td>
+                                        <td>{{ item.alert_level }}</td>
                                         <td>
-                                            <div class="d-flex gap-2">
-                                            <form action="{{ url_for('update_crew_activity', id=crew.id) }}" method="POST" class="d-flex gap-2">
-                                                <input class="form-control form-control-sm" style="width:84px;" type="number" min="0" max="100" name="progress_percent" value="{{ crew.progress_percent }}" required>
-                                                <select class="form-select form-select-sm" name="activity_status">
-                                                    {% for status in crew_statuses %}
-                                                        <option value="{{ status }}" {% if crew.activity_status == status %}selected{% endif %}>{{ status }}</option>
-                                                    {% endfor %}
-                                                </select>
-                                                <button class="btn btn-sm btn-dark" type="submit">Simpan</button>
-                                            </form>
-                                            <form action="{{ url_for('delete_crew_activity', id=crew.id) }}" method="POST" onsubmit="return confirm('Hapus aktivitas tim ini?');">
+                                            <form action="{{ url_for('delete_health_record', record_id=item.id) }}" method="POST" onsubmit="return confirm('Hapus data?');">
                                                 <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
                                             </form>
-                                            </div>
                                         </td>
                                     </tr>
                                 {% else %}
-                                    <tr><td colspan="5" class="text-soft">Belum ada aktivitas tim.</td></tr>
+                                    <tr><td colspan="6" class="text-secondary">Belum ada data monitoring.</td></tr>
                                 {% endfor %}
                             </tbody>
                         </table>
                     </div>
-                </div>
-            </div>
-        </section>
+                </article>
+            </section>
+        </main>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        const trendCtx = document.getElementById("reportTrendChart");
+        const trendCtx = document.getElementById("trendChart");
         if (trendCtx) {
             new Chart(trendCtx, {
-                type: "bar",
+                type: "line",
                 data: {
                     labels: {{ weekly_labels|tojson }},
                     datasets: [{
-                        label: "Jumlah Laporan",
                         data: {{ weekly_values|tojson }},
-                        backgroundColor: "rgba(15, 95, 123, 0.75)",
-                        borderRadius: 8
+                        label: "Booking",
+                        borderColor: "#2b365f",
+                        backgroundColor: "rgba(43,54,95,0.14)",
+                        fill: true,
+                        tension: 0.32,
+                        pointRadius: 3
                     }]
                 },
-                options: {
-                    plugins: { legend: { display: false } },
-                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
-                }
+                options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
             });
         }
 
-        const pieCtx = document.getElementById("statusPieChart");
-        if (pieCtx) {
-            new Chart(pieCtx, {
-                type: "doughnut",
+        const statusCtx = document.getElementById("statusChart");
+        if (statusCtx) {
+            new Chart(statusCtx, {
+                type: "polarArea",
                 data: {
-                    labels: ["Belum Ditangani", "Sedang Dibersihkan", "Selesai"],
+                    labels: {{ booking_status_counts.keys()|list|tojson }},
                     datasets: [{
-                        data: [
-                            {{ report_status_counts['Belum Ditangani'] }},
-                            {{ report_status_counts['Sedang Dibersihkan'] }},
-                            {{ report_status_counts['Selesai'] }}
-                        ],
-                        backgroundColor: ["#dc3545", "#ffc107", "#198754"]
+                        data: {{ booking_status_counts.values()|list|tojson }},
+                        backgroundColor: ["#4f7cff", "#127a77", "#2b365f", "#d94f70"]
                     }]
-                },
-                options: {
-                    plugins: { legend: { position: "bottom" } }
                 }
             });
         }

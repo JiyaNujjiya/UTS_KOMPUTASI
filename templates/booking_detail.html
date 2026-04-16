@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }} | Detail Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fbf7f1;
+            --ink: #1c2129;
+            --line: rgba(28, 33, 41, 0.11);
+            --panel: #ffffff;
+        }
+
+        body {
+            font-family: "Space Grotesk", sans-serif;
+            color: var(--ink);
+            background: linear-gradient(170deg, #fef9f0, #edf7f5);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .detail-wrap {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            border-radius: 20px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            box-shadow: 0 12px 24px rgba(28, 33, 41, 0.08);
+            padding: 1.2rem;
+        }
+
+        .kv {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 0.45rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .kv .k {
+            color: #5d6673;
+            font-size: 0.88rem;
+        }
+
+        .timeline-item {
+            border-left: 3px solid #d7e8e4;
+            padding-left: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .kv { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="detail-wrap">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h1 class="h4 mb-0">Detail Booking #{{ booking.id }}</h1>
+            <div class="d-flex gap-2">
+                <a class="btn btn-sm btn-outline-dark" href="{{ url_for('index') }}">Portal</a>
+                <a class="btn btn-sm btn-dark" href="{{ url_for('admin_dashboard') }}">Admin</a>
+            </div>
+        </div>
+
+        <section class="panel mb-3">
+            <h2 class="h6 mb-3">Informasi Pasien</h2>
+            <div class="kv"><div class="k">Nama</div><div>{{ booking.patient_name }}</div></div>
+            <div class="kv"><div class="k">NIK</div><div>{{ booking.national_id }}</div></div>
+            <div class="kv"><div class="k">Poli/Layanan</div><div>{{ booking.service_unit }}</div></div>
+            <div class="kv"><div class="k">Tanggal Kunjungan</div><div>{{ booking.booking_date.strftime('%Y-%m-%d') }}</div></div>
+            <div class="kv"><div class="k">Status</div><div><span class="badge text-bg-secondary">{{ booking.status }}</span></div></div>
+            <div class="kv"><div class="k">Keluhan</div><div>{{ booking.complaint or '-' }}</div></div>
+            <div class="kv"><div class="k">Berkas Rujukan</div><div><a href="{{ booking.referral_url }}" target="_blank" rel="noopener noreferrer">Buka Dokumen</a></div></div>
+            <div class="kv"><div class="k">Dibuat</div><div>{{ booking.created_at.strftime('%Y-%m-%d %H:%M') }}</div></div>
+        </section>
+
+        <section class="panel">
+            <h2 class="h6 mb-3">Panduan Kunjungan</h2>
+            <div class="timeline-item"><strong>1. Verifikasi Berkas</strong><div class="small text-secondary">Pastikan berkas rujukan dapat dibuka sebelum datang.</div></div>
+            <div class="timeline-item"><strong>2. Datang 15 Menit Lebih Awal</strong><div class="small text-secondary">Gunakan nomor booking untuk mempercepat registrasi.</div></div>
+            <div class="timeline-item"><strong>3. Cek Jadwal Poli</strong><div class="small text-secondary">Gunakan daftar jadwal berikut untuk menyesuaikan kunjungan.</div></div>
+            <div class="table-responsive mt-2">
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Poli</th><th>Dokter</th><th>Hari</th><th>Jam</th></tr></thead>
+                    <tbody>
+                        {% for schedule in schedules %}
+                            <tr>
+                                <td>{{ schedule.poli_name }}</td>
+                                <td>{{ schedule.doctor_name }}</td>
+                                <td>{{ schedule.day_name }}</td>
+                                <td>{{ schedule.start_time }}-{{ schedule.end_time }}</td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="4" class="text-secondary">Jadwal belum tersedia.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

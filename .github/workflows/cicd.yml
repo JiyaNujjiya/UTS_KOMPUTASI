@@ -1,4 +1,4 @@
-name: EcoSweep CI/CD
+name: SehatLink CI/CD
 
 on:
   push:
@@ -28,7 +28,7 @@ jobs:
         run: python -m py_compile app.py models.py s3_utils.py
 
       - name: Build Docker image
-        run: docker build -t ecosweep:ci .
+        run: docker build -t sehatlink:ci .
 
   deploy-ec2:
     if: github.ref == 'refs/heads/main'
@@ -55,19 +55,17 @@ jobs:
             echo "[INFO] Starting deploy on EC2"
             REPO_URL="https://github.com/${{ github.repository }}.git"
 
-            # First deploy bootstrap: create app directory and clone repository.
-            if [ ! -d /opt/ecosweep/.git ]; then
-              echo "[INFO] /opt/ecosweep not initialized, bootstrapping repo"
-              sudo mkdir -p /opt/ecosweep
-              sudo chown -R ${USER}:${USER} /opt/ecosweep
-              git clone "$REPO_URL" /opt/ecosweep
+            if [ ! -d /opt/sehatlink/.git ]; then
+              echo "[INFO] /opt/sehatlink not initialized, bootstrapping repo"
+              sudo mkdir -p /opt/sehatlink
+              sudo chown -R ${USER}:${USER} /opt/sehatlink
+              git clone "$REPO_URL" /opt/sehatlink
             fi
 
-            cd /opt/ecosweep
+            cd /opt/sehatlink
             git fetch origin main
             git reset --hard origin/main
 
-            # Create runtime .env from GitHub Secrets on each deploy.
             cat > .env << EOF
             SECRET_KEY=${SECRET_KEY:-dev-secret-key}
             DATABASE_URL=${DATABASE_URL}
@@ -77,14 +75,13 @@ jobs:
             S3_BUCKET_NAME=${S3_BUCKET_NAME}
             EOF
 
-            # Prefer sudo docker on Ubuntu EC2 to avoid permission issues.
-            sudo docker build -t ecosweep:latest .
-            sudo docker stop ecosweep || true
-            sudo docker rm ecosweep || true
-            sudo docker run -d --name ecosweep \
+            sudo docker build -t sehatlink:latest .
+            sudo docker stop sehatlink || true
+            sudo docker rm sehatlink || true
+            sudo docker run -d --name sehatlink \
               --restart unless-stopped \
               -p 5000:5000 \
               --env-file .env \
-              ecosweep:latest
+              sehatlink:latest
 
             echo "[INFO] Deploy finished"
